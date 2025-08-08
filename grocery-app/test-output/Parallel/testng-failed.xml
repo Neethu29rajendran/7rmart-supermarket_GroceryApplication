@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite parallel="tests" name="Failed suite [Parallel]" guice-stage="DEVELOPMENT">
+  <test thread-count="5" parallel="tests" name="Test2(failed)">
+    <parameter name="browser" value="Firefox"/>
+    <classes>
+      <class name="testScript.LoginTest">
+        <methods>
+          <include name="driverQuit"/>
+          <include name="verifyWhetherUserIsAbleToLoginWithInvalidUsernameAndValidPassword"/>
+          <include name="initializeBrowser"/>
+        </methods>
+      </class> <!-- testScript.LoginTest -->
+    </classes>
+  </test> <!-- Test2(failed) -->
+  <test thread-count="5" parallel="tests" name="Test1(failed)">
+    <parameter name="browser" value="Firefox"/>
+    <classes>
+      <class name="testScript.LoginTest">
+        <methods>
+          <include name="driverQuit"/>
+          <include name="initializeBrowser"/>
+          <include name="verifyUserIsAbleToLoginWithValidUserNameAndPassword"/>
+        </methods>
+      </class> <!-- testScript.LoginTest -->
+    </classes>
+  </test> <!-- Test1(failed) -->
+</suite> <!-- Failed suite [Parallel] -->
